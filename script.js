@@ -66,36 +66,34 @@ modalWindows.forEach((modal) => {
 });
 
 // Аккордионы
-
 const accordions = document.querySelectorAll(".accordion__container");
 
 function toggleAccordion(event) {
+  const header = event.target.closest(".accordion__header");
+  if (!header) return;
+
   const accordionContainer =
-    event.target.closest("[accordion-type]") ??
-    event.target.closest(".accordion__container");
+    header.closest("[accordion-type]") ??
+    header.closest(".accordion__container");
+
   const accordionType =
-    event.target.closest("[accordion-type]")?.getAttribute("accordion-type") ??
+    header.closest("[accordion-type]")?.getAttribute("accordion-type") ??
     "multi";
-  const isAccordionHeader =
-    event.target.classList.contains("accordion__header");
 
-  if (isAccordionHeader) {
-    const parentElement = event.target.closest("[accordion-id]");
-    const accordionState = parentElement.getAttribute("accordion-state");
+  const parentElement = header.closest("[accordion-id]");
+  const accordionState = parentElement.getAttribute("accordion-state");
 
-    if (accordionType === "single") {
-      const accordions = accordionContainer.querySelectorAll("[accordion-id]");
-      accordions.forEach((item) => {
-        item.setAttribute("accordion-state", "closed");
-      });
-    }
-
-    if (accordionState === "closed") {
-      parentElement.setAttribute("accordion-state", "open");
-    } else {
-      parentElement.setAttribute("accordion-state", "closed");
-    }
+  if (accordionType === "single") {
+    const items = accordionContainer.querySelectorAll("[accordion-id]");
+    items.forEach((item) => {
+      item.setAttribute("accordion-state", "closed");
+    });
   }
+
+  parentElement.setAttribute(
+    "accordion-state",
+    accordionState === "closed" ? "open" : "closed"
+  );
 }
 
 accordions.forEach((accordion) => {
